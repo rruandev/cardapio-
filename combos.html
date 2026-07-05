@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardápio Combos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { background: #080810; font-family: 'Montserrat', sans-serif; min-height: 100vh; }
+
+  .page { max-width: 480px; margin: 0 auto; padding: 44px 20px 60px; }
+
+  .header { text-align: center; margin-bottom: 44px; }
+
+  .header-tag {
+    font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 5px;
+    color: #FFD700; text-transform: uppercase; opacity: 0.8; margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 16vw, 86px);
+    line-height: 0.88; color: #fff; letter-spacing: 3px;
+  }
+
+  .header h1 span {
+    display: block;
+    background: linear-gradient(135deg, #FFD700, #FF8C00);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .header-divider {
+    width: 50px; height: 2px;
+    background: linear-gradient(90deg, transparent, #FFD700, transparent);
+    margin: 18px auto;
+  }
+
+  .header-sub {
+    font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px;
+    color: rgba(255,255,255,0.3); text-transform: uppercase;
+  }
+
+  .list { display: flex; flex-direction: column; gap: 18px; }
+
+  .card {
+    border-radius: 18px; padding: 26px 24px; position: relative; overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; background: linear-gradient(160deg, #1a0a2e, #0c0018); border: 1px solid rgba(180,80,255,0.22); }
+  .card:nth-child(2) { animation-delay: 0.2s; background: linear-gradient(160deg, #1a0800, #0f0500); border: 1px solid rgba(255,100,0,0.22); }
+  .card:nth-child(3) { animation-delay: 0.3s; background: linear-gradient(160deg, #001a10, #000f08); border: 1px solid rgba(40,220,100,0.2); }
+  .card:nth-child(4) { animation-delay: 0.4s; background: linear-gradient(160deg, #0d1520, #060d18); border: 1px solid rgba(80,160,255,0.22); }
+
+  .card::before {
+    content: ''; position: absolute; width: 170px; height: 170px; border-radius: 50%;
+    top: -50px; right: -50px; filter: blur(70px); opacity: 0.4; pointer-events: none;
+  }
+
+  .card:nth-child(1)::before { background: #b450ff; }
+  .card:nth-child(2)::before { background: #ff6400; }
+  .card:nth-child(3)::before { background: #28dc64; }
+  .card:nth-child(4)::before { background: #50a0ff; }
+
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+
+  .card-emoji { font-size: 32px; filter: drop-shadow(0 0 8px rgba(255,255,255,0.25)); }
+
+  .card-badge {
+    font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2.5px;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 20px; border: 1px solid;
+  }
+
+  .card:nth-child(1) .card-badge { color: #b450ff; border-color: rgba(180,80,255,0.4); background: rgba(180,80,255,0.08); }
+  .card:nth-child(2) .card-badge { color: #ff6400; border-color: rgba(255,100,0,0.4); background: rgba(255,100,0,0.08); }
+  .card:nth-child(3) .card-badge { color: #28dc64; border-color: rgba(40,220,100,0.35); background: rgba(40,220,100,0.06); }
+  .card:nth-child(4) .card-badge { color: #50a0ff; border-color: rgba(80,160,255,0.4); background: rgba(80,160,255,0.08); }
+
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 2px;
+    color: #fff; line-height: 1; margin-bottom: 3px;
+  }
+
+  .card-brand {
+    font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.35); text-transform: uppercase;
+  }
+
+  .card-items {
+    display: flex; flex-direction: column; gap: 7px; margin: 16px 0;
+    padding: 15px 0; border-top: 1px solid rgba(255,255,255,0.07); border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .card-item {
+    font-size: 12px; color: rgba(255,255,255,0.55); font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .dot { width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0; }
+
+  .card:nth-child(1) .dot { background: #b450ff; }
+  .card:nth-child(2) .dot { background: #ff6400; }
+  .card:nth-child(3) .dot { background: #28dc64; }
+  .card:nth-child(4) .dot { background: #50a0ff; }
+
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; }
+
+  .price-label {
+    font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(255,255,255,0.3);
+  }
+
+  .card-price { font-family: 'Bebas Neue', sans-serif; font-size: 46px; line-height: 1; letter-spacing: 1px; }
+
+  .card-price .cur { font-size: 19px; vertical-align: top; margin-top: 7px; display: inline-block; opacity: 0.7; margin-right: 2px; }
+  .card-price .cents { font-size: 24px; }
+
+  .card:nth-child(1) .card-price { color: #b450ff; }
+  .card:nth-child(2) .card-price { color: #ff6400; }
+  .card:nth-child(3) .card-price { color: #28dc64; }
+  .card:nth-child(4) .card-price { color: #50a0ff; }
+
+  .footer { text-align: center; margin-top: 36px; }
+  .footer-line { width: 36px; height: 1px; background: rgba(255,255,255,0.12); margin: 0 auto 14px; }
+  .footer p {
+    font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 3px;
+    color: rgba(255,255,255,0.18); text-transform: uppercase;
+  }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-tag">✦ Garrafa inteira ✦</div>
+    <h1>COMBOS<span>PREMIUM</span></h1>
+    <div class="header-divider"></div>
+    <div class="header-sub">Energético · Gelo de sabor · Gelo mineral</div>
+  </div>
+
+  <div class="list">
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-emoji">🍹</div>
+        <div class="card-badge">Combo Vodka</div>
+      </div>
+      <div class="card-name">SMIRNOFF</div>
+      <div class="card-brand">Vodka · Garrafa</div>
+      <div class="card-items">
+        <div class="card-item"><div class="dot"></div>1 Smirnoff (garrafa)</div>
+        <div class="card-item"><div class="dot"></div>1 Energético Baly 2L</div>
+        <div class="card-item"><div class="dot"></div>4 Gelos de sabor</div>
+        <div class="card-item"><div class="dot"></div>Gelo mineral</div>
+      </div>
+      <div class="price-row">
+        <div class="price-label">Tudo por</div>
+        <div class="card-price"><span class="cur">R$</span>140</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-emoji">🥃</div>
+        <div class="card-badge">Combo Whisky</div>
+      </div>
+      <div class="card-name">RED LABEL</div>
+      <div class="card-brand">Johnnie Walker · Garrafa 1L</div>
+      <div class="card-items">
+        <div class="card-item"><div class="dot"></div>1 Red Label (garrafa)</div>
+        <div class="card-item"><div class="dot"></div>1 Energético Baly 2L</div>
+        <div class="card-item"><div class="dot"></div>4 Gelos de sabor</div>
+        <div class="card-item"><div class="dot"></div>Gelo mineral</div>
+      </div>
+      <div class="price-row">
+        <div class="price-label">Tudo por</div>
+        <div class="card-price"><span class="cur">R$</span>210</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-emoji">🍸</div>
+        <div class="card-badge">Combo Gin</div>
+      </div>
+      <div class="card-name">TANQUERAY</div>
+      <div class="card-brand">London Dry · Garrafa</div>
+      <div class="card-items">
+        <div class="card-item"><div class="dot"></div>1 Tanqueray (garrafa)</div>
+        <div class="card-item"><div class="dot"></div>1 Energético Baly 2L</div>
+        <div class="card-item"><div class="dot"></div>4 Gelos de sabor</div>
+        <div class="card-item"><div class="dot"></div>Gelo mineral</div>
+      </div>
+      <div class="price-row">
+        <div class="price-label">Tudo por</div>
+        <div class="card-price"><span class="cur">R$</span>220</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-emoji">🥃</div>
+        <div class="card-badge">Combo Whisky</div>
+      </div>
+      <div class="card-name">JACK DANIELS</div>
+      <div class="card-brand">Tennessee Whiskey · Garrafa 1L</div>
+      <div class="card-items">
+        <div class="card-item"><div class="dot"></div>1 Jack Daniels (garrafa)</div>
+        <div class="card-item"><div class="dot"></div>1 Energético Baly 2L</div>
+        <div class="card-item"><div class="dot"></div>4 Gelos de sabor</div>
+        <div class="card-item"><div class="dot"></div>Gelo mineral</div>
+      </div>
+      <div class="price-row">
+        <div class="price-label">Tudo por</div>
+        <div class="card-price"><span class="cur">R$</span>230</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-line"></div>
+    <p>Sujeito à disponibilidade · Apenas no evento</p>
+  </div>
+
+</div>
+</body>
+</html>

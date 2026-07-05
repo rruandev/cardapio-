@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardápio do Evento</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #080810; font-family: 'Montserrat', sans-serif;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .box { max-width: 420px; width: 100%; text-align: center; }
+  .tag {
+    font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 5px;
+    color: #FFD700; text-transform: uppercase; opacity: 0.8; margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 15vw, 76px);
+    line-height: 0.9; color: #fff; letter-spacing: 3px; margin-bottom: 6px;
+  }
+  h1 span {
+    display: block;
+    background: linear-gradient(135deg, #FFD700, #FF8C00);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .divider {
+    width: 50px; height: 2px; margin: 20px auto 32px;
+    background: linear-gradient(90deg, transparent, #FFD700, transparent);
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: space-between;
+    text-decoration: none; padding: 22px 24px; border-radius: 16px;
+    margin-bottom: 16px; border: 1px solid; position: relative; overflow: hidden;
+  }
+  .btn-combos { background: linear-gradient(145deg, #1a0a2e, #0c0018); border-color: rgba(180,80,255,0.3); }
+  .btn-copoes { background: linear-gradient(145deg, #1a0d00, #100800); border-color: rgba(255,140,0,0.3); }
+  .btn-left { text-align: left; }
+  .btn-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 2px; color: #fff;
+  }
+  .btn-sub {
+    font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 3px;
+  }
+  .btn-emoji { font-size: 30px; }
+  .foot {
+    font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 3px;
+    color: rgba(255,255,255,0.18); text-transform: uppercase; margin-top: 28px;
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="tag">✦ Cardápio ✦</div>
+  <h1>BEBIDAS<span>DO EVENTO</span></h1>
+  <div class="divider"></div>
+  <a class="btn btn-combos" href="combos.html">
+    <div class="btn-left">
+      <div class="btn-title">COMBOS</div>
+      <div class="btn-sub">Garrafa inteira · a partir de R$140</div>
+    </div>
+    <div class="btn-emoji">🍾</div>
+  </a>
+  <a class="btn btn-copoes" href="copoes.html">
+    <div class="btn-left">
+      <div class="btn-title">COPÕES</div>
+      <div class="btn-sub">No copo · a partir de R$25</div>
+    </div>
+    <div class="btn-emoji">🥤</div>
+  </a>
+  <div class="foot">Escolha uma opção acima</div>
+</div>
+</body>
+</html>
